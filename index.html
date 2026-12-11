@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#2F324F" />
+<meta name="theme-color" content="#000000" />
 <!-- SEO — Quanto Sobra -->
 <title>Quanto Sobra — Salário Líquido, IRS 2026, Recibos Verdes e Arrendar vs Comprar em Portugal</title>
 <meta name="description" content="Quanto Sobra: descobre quanto sobra do teu salário, da tua casa e dos teus investimentos em Portugal. Simulador gratuito de salário líquido 2026, IRS, Segurança Social, recibos verdes, declaração IRS, ações e dividendos e arrendar vs comprar. Sem registo, instantâneo." />
@@ -34,7 +34,7 @@
 <meta name="twitter:description" content="Descobre quanto sobra em Portugal: salário líquido, IRS, recibos verdes, declaração IRS, investimentos e arrendar vs comprar casa. Grátis e sem registo." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
 <link rel="icon" href="data:," />
 <script type="application/ld+json">
 {
@@ -357,6 +357,159 @@
   }
 
 </style>
+
+<style id="stock-events-theme">
+/* ===== Stock Events / stock-app re-skin: flat dark cards, ticker numbers, market pills ===== */
+:root{
+  --bg:#F2F2F7; --bg2:#F2F2F7;
+  --card:#FFFFFF; --card2:#F2F2F7; --text:#000000; --muted:#6E6E73; --muted2:#AEAEB2;
+  --line:#E5E5EA; --border:#E5E5EA; --hard:#E5E5EA;
+  --green:#34C759; --green2:#34C759; --red:#FF3B30; --red-dark:#D70015; --amber:#FF9500;
+  --flag-green:#34C759; --flag-red:#FF3B30; --flag-yellow:#FFD60A; --flag-yellow-soft:#FFF3B0;
+  --blue:#0A84FF; --fill:#F2F2F7; --input:#F2F2F7;
+  --up:#34C759; --down:#FF3B30;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.04);
+  --radius:20px;
+  --font-px:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;
+  --font-term:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000; --bg2:#000000;
+    --card:#1C1C1E; --card2:#2C2C2E; --text:#FFFFFF; --muted:#98989F; --muted2:#636366;
+    --line:#38383A; --border:#38383A; --hard:#38383A;
+    --green:#30D158; --green2:#30D158; --red:#FF453A; --red-dark:#FF6961; --amber:#FF9F0A;
+    --flag-green:#30D158; --flag-red:#FF453A; --flag-yellow:#FFD60A;
+    --blue:#0A84FF; --fill:#2C2C2E; --input:#2C2C2E;
+    --up:#30D158; --down:#FF453A;
+    --shadow:none; --shadow-sm:none;
+  }
+}
+body{background:var(--bg);background-image:none;font-family:var(--font-term);font-size:17px;letter-spacing:-.01em}
+.flagbar{height:3px;border-bottom:0;opacity:.9}
+.wrap{max-width:1080px;padding:20px 16px 48px}
+/* header — plain app header, no boxed brand card */
+.brand{background:transparent;border:0;box-shadow:none;padding:4px 2px;border-radius:0}
+.flag{border:0;border-radius:8px;box-shadow:none;width:44px;height:32px}
+.flag .sphere{border:0;box-shadow:none}
+h1{font-family:var(--font-px);font-size:30px;font-weight:700;letter-spacing:-.02em}
+h1:before{content:"";animation:none}
+.sub{font-size:16px;color:var(--muted);margin-top:4px}
+.lang{background:var(--fill);border:0;box-shadow:none;padding:2px}
+.lang button{font-family:var(--font-term);font-size:13px;font-weight:600;min-height:32px;padding:0 14px}
+.lang button.on{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+@media (prefers-color-scheme: dark){.lang button.on{background:#636366;color:#fff}}
+/* tabs — timeframe-selector style pill rail */
+.seg{background:transparent;border:0;box-shadow:none;padding:0;gap:8px;margin:16px 0 20px;border-radius:0}
+.seg button{flex:0 1 auto;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-family:var(--font-term);font-size:14px;font-weight:600;padding:9px 16px;min-height:40px;min-width:0;box-shadow:none}
+.seg button:hover{background:var(--fill)}
+.seg button.on{background:var(--text);color:var(--bg);border-color:var(--text);box-shadow:none}
+@media(max-width:560px){.seg button{flex:0 1 auto;font-size:13px}}
+.proPill{background:rgba(255,149,0,.16);color:var(--amber);border:0;font-family:var(--font-term);font-weight:700}
+.pill{background:rgba(52,199,89,.15);color:var(--green);border:0;font-family:var(--font-term);font-weight:700}
+@media (prefers-color-scheme: dark){.pill{color:var(--up)}}
+/* cards — flat grouped surfaces */
+.card,.bundle,.advantages{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}
+.card h2,.bundle-text h2,.advHead h2,.seoGuide h2{font-family:var(--font-px);font-weight:700;letter-spacing:-.01em}
+.card .hint{font-size:15px}
+label.f span{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.01em;text-transform:none}
+.money{background:var(--input);border:1px solid transparent;border-radius:12px;box-shadow:none}
+.money:focus-within{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
+.money em{font-size:17px}
+.money input{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+select,input[type=number].plain,input[type=text].plain,input[type=file].plain,.saveRow input,.tradeCard input[type=date].plain{background:var(--input);border:1px solid transparent;border-radius:12px;font-size:16px;font-weight:500}
+.chip{border:1px solid var(--line);background:var(--card);box-shadow:none;font-size:15px;font-weight:600}
+.chip.on{background:var(--up);border-color:var(--up);color:#fff}
+.switchrow{border-top:1px solid var(--line)}
+.switchrow p{font-size:16px}.switchrow small{font-size:14px}
+.toggle i{background:var(--fill);border:0}
+.toggle i:after{border:0;left:2px;top:2px}
+.toggle input:checked + i{background:var(--up)}
+details.adv{border-top:1px solid var(--line)}
+details.adv summary{font-family:var(--font-term);font-size:14px;font-weight:600;color:var(--blue)}
+/* hero — stock detail header: label, huge price-like number, stat pills */
+.hero,.promoIrs{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px}
+.hero:before{display:none}
+.hero .k{font-family:var(--font-term);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-shadow:none;text-transform:uppercase}
+.hero .big{font-family:var(--font-px);font-size:44px;font-weight:700;letter-spacing:-.02em;text-shadow:none;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.hero .big small{font-size:15px;color:var(--muted);font-weight:500}
+.hero .per{font-size:16px;color:var(--muted);opacity:1}
+.hg{background:var(--fill);border:0;border-radius:14px;padding:12px 14px}
+.hg b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.hg span{font-size:13px;color:var(--muted);opacity:1}
+.promoIrs h2{text-shadow:none;color:var(--text)}
+.promoIrs p{color:var(--muted)}
+.promoIrs .btn-irs{background:var(--up);color:#fff}
+.deadlineChip{background:rgba(255,149,0,.15);border:0;color:var(--amber);font-family:var(--font-term);font-weight:700}
+.stockHero,.revHero,.hero.rbRent{background:var(--card)}
+/* distribution bar — thin market bar */
+.bar{height:10px;background:var(--fill);border:0;border-radius:999px;margin:12px 0 8px}
+.bar .n{background:var(--up)} .bar .t{background:var(--down)} .bar .s{background:#FFD60A}
+.legend{font-size:14px}.legend i{border:0;border-radius:3px}
+/* tables — watchlist rows */
+table{font-size:16px;font-variant-numeric:tabular-nums}
+th{font-family:var(--font-term);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted2);border-bottom:1px solid var(--line);text-transform:uppercase}
+td{border-bottom:1px solid var(--line);padding:10px 6px}
+tr.tot td{border-top:1px solid var(--line);border-bottom:0;background:transparent;font-weight:700}
+tr.hl td{background:rgba(52,199,89,.10)}
+@media (prefers-color-scheme: dark){tr.hl td{background:rgba(48,209,88,.12)}}
+/* KPI tiles */
+.kpi{background:var(--fill);border:0;border-radius:14px;box-shadow:none;padding:14px}
+.kpi span{font-size:13px}.kpi b{font-size:22px;font-variant-numeric:tabular-nums}
+.warn{background:rgba(255,149,0,.10);border:1px solid rgba(255,149,0,.35);border-radius:14px;font-size:15px}
+/* buttons — flat app buttons */
+.btn,.btn-bundle,.btn-save,.btn-irs{background:var(--up);border:0;border-radius:12px;box-shadow:none;font-family:var(--font-term);font-size:16px;font-weight:600;color:#fff!important}
+.btn:active,.btn-bundle:active,.btn-save:active,.btn-irs:active{transform:none;box-shadow:none;opacity:.85}
+.btn-irs.alt{background:var(--text);color:var(--bg)!important}
+.btn-irs.ghost{background:var(--fill);color:var(--text)!important}
+.btn-export{background:var(--text);color:var(--bg);border:0;border-radius:999px;box-shadow:none;font-family:var(--font-term);font-size:14px;font-weight:600;min-height:40px;padding:9px 18px}
+.btn-export:active{transform:none;box-shadow:none;opacity:.85}
+.btn-donate{background:var(--fill);border:0;border-radius:12px;box-shadow:none;color:var(--text)!important;font-family:var(--font-term)}
+.btn-small{border:1px solid var(--line);background:var(--card);box-shadow:none;font-size:14px}
+.btn-small:active{transform:none;box-shadow:none}
+.btn-add{border:1.5px dashed var(--line);background:transparent;font-family:var(--font-term);font-weight:600;color:var(--blue)}
+/* scenarios, offers, trades — watchlist cards */
+.scenarioItem,.offerCard,.tradeCard,.advCard,.irsDoc{background:var(--card2);border:1px solid var(--line);border-radius:16px;box-shadow:none}
+@media (prefers-color-scheme: dark){.scenarioItem,.offerCard,.tradeCard,.advCard,.irsDoc{background:#2C2C2E}}
+.offerCard.win{background:rgba(52,199,89,.10);border-color:rgba(52,199,89,.4)}
+.offerCard .ocNet{font-family:var(--font-px);font-variant-numeric:tabular-nums}
+.winBadge{background:var(--up);border:0;color:#fff;font-family:var(--font-term)}
+.advCard .advIcon{border:0;box-shadow:none;border-radius:10px;font-family:var(--font-term)}
+.advCard.g .advIcon{background:var(--up)} .advCard.r .advIcon{background:var(--down)} .advCard.y .advIcon{background:#FFD60A;color:#000}
+.advantages:before{height:3px;border-bottom:0}
+.advStrip{border:1px solid var(--line);border-radius:12px;font-family:var(--font-term)}
+.advStrip .sg{background:var(--up)} .advStrip .sy{background:#FFD60A;color:#000} .advStrip .sr{background:var(--down)}
+.offerGroup{border-top:1px solid var(--line)}
+.faqItem{border-top:1px solid var(--line)}
+.faqItem summary{font-family:var(--font-term);font-weight:600}
+.seoGuide p,.seoGuide ul{font-size:16px}
+.seoGuide h3{font-family:var(--font-px)}
+/* IRS doc + steps */
+.irsDocHead{background:var(--fill);color:var(--text);border-bottom:1px solid var(--line)}
+.irsDocHead b{font-family:var(--font-px)}
+.irsDocBody h3{font-family:var(--font-term)}
+.irsSteps li:before{background:var(--up);border:0;font-family:var(--font-term)}
+.atUpload{border:1.5px dashed rgba(255,149,0,.5);background:rgba(255,149,0,.08);border-radius:14px}
+.atUpload b{font-family:var(--font-term)}
+.premiumBanner{background:rgba(255,149,0,.08);border:1px solid rgba(255,149,0,.35);border-radius:14px}
+/* effective-rate box — market pill panel */
+.effBox{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.effBox .effLabel{font-family:var(--font-term);color:var(--muted)}
+.effBox .effVal{font-family:var(--font-px);text-shadow:none;color:var(--up);font-variant-numeric:tabular-nums}
+.effBox .effNote{color:var(--muted);opacity:1}
+.tradeGain.pos{color:var(--up)} .tradeGain.neg{color:var(--down)}
+.rbWinBuy{color:var(--up)} .rbWinRent{color:var(--blue)}
+tr.refund td{border-top:1px solid var(--line)}
+tr.refund td.r{color:var(--up)}
+.foot{color:var(--muted);text-shadow:none;font-size:14px}
+.foot a{color:var(--blue)}
+.stockSectionTitle,.offerGroup h3{font-family:var(--font-px)}
+.tradeHead b{font-family:var(--font-term)}
+input.invalid{border-color:var(--down)!important;outline:2px solid var(--down)}
+.fieldErr{color:var(--down)} .fieldOk{color:var(--up)}
+</style>
+
 </head>
 <body>
 <div class="flagbar" aria-hidden="true"><div class="fg"></div><div class="fy"></div><div class="fr"></div></div>
@@ -383,13 +536,13 @@
   </div>
 
   <div class="seg" role="tablist">
-    <button id="tabEmp" class="on" onclick="setMode('emp')">👤 <span data-i="tabEmp">Empregado</span></button>
-    <button id="tabFree" onclick="setMode('free')">🧾 <span data-i="tabFree">Recibos verdes</span></button>
+    <button id="tabEmp" class="on" onclick="setMode('emp')"><span data-i="tabEmp">Empregado</span></button>
+    <button id="tabFree" onclick="setMode('free')"><span data-i="tabFree">Recibos verdes</span></button>
     <button id="tabRev" onclick="setMode('rev')">⇄ <span data-i="tabRev">Inverso: líquido → bruto</span></button>
-    <button id="tabCmp" onclick="setMode('cmp')">⚖️ <span data-i="tabCmp">Comparar</span><span class="proPill">PRO</span></button>
-    <button id="tabIrs" onclick="setMode('irs')">📄 <span data-i="tabIrs">Declaração IRS 2026</span></button>
-    <button id="tabStock" onclick="setMode('stock')">📈 <span data-i="tabStock">Ações &amp; dividendos</span><span class="proPill">PRO</span></button>
-    <button id="tabRb" onclick="setMode('rb')">🏠 <span data-i="tabRb">Arrendar vs Comprar</span></button>
+    <button id="tabCmp" onclick="setMode('cmp')"><span data-i="tabCmp">Comparar</span><span class="proPill">PRO</span></button>
+    <button id="tabIrs" onclick="setMode('irs')"><span data-i="tabIrs">Declaração IRS 2026</span></button>
+    <button id="tabStock" onclick="setMode('stock')"><span data-i="tabStock">Ações &amp; dividendos</span><span class="proPill">PRO</span></button>
+    <button id="tabRb" onclick="setMode('rb')"><span data-i="tabRb">Arrendar vs Comprar</span></button>
   </div>
 
   <div class="grid">
@@ -669,7 +822,7 @@
         <p class="note" style="margin-top:-6px" data-i="stockBrokerHint">Opcional: exporta da corretora (DEGIRO, XTB, eToro, banco…) o extrato anual em CSV e carrega-o aqui — tentamos ler linhas com data, nome, quantidade e valores e pré-preencher as vendas e dividendos abaixo. Confere sempre cada linha: os formatos variam muito entre corretoras. Sem ficheiro, preenche à mão a partir do extrato anual — é esse documento que a AT pode pedir.</p>
         <p class="atStatus hidden" id="sBrokerStatus"></p>
 
-        <h3 class="stockSectionTitle">📈 <span data-i="stockSalesTitle">Vendas de ações / ETF em 2026 (mais-valias — Categoria G)</span></h3>
+        <h3 class="stockSectionTitle"><span data-i="stockSalesTitle">Vendas de ações / ETF em 2026 (mais-valias — Categoria G)</span></h3>
         <div class="tradeList" id="salesList"></div>
         <button type="button" class="btn-add" onclick="addSaleRow()">+ <span data-i="stockAddSale">Adicionar venda</span></button>
 
@@ -687,7 +840,7 @@
 
       <!-- RENT vs BUY inputs -->
       <div id="rbInputs" class="hidden">
-        <p class="note" style="margin-top:0">🏠 <span data-i="rbNote">Grátis — Arrendar ou comprar em Portugal? Compara o património líquido das duas opções ao longo dos anos, com os custos reais portugueses: IMT de habitação própria e permanente (tabela 2026, com IMT Jovem), imposto do selo de 0,8% na compra e 0,6% no crédito, IMI anual, condomínio, seguros e manutenção. Quem arrenda investe a entrada e a diferença mensal; quem compra ganha o valor da casa menos a dívida. No fim, vês em que ano comprar passa à frente — se passar.</span></p>
+        <p class="note" style="margin-top:0"><span data-i="rbNote">Grátis — Arrendar ou comprar em Portugal? Compara o património líquido das duas opções ao longo dos anos, com os custos reais portugueses: IMT de habitação própria e permanente (tabela 2026, com IMT Jovem), imposto do selo de 0,8% na compra e 0,6% no crédito, IMI anual, condomínio, seguros e manutenção. Quem arrenda investe a entrada e a diferença mensal; quem compra ganha o valor da casa menos a dívida. No fim, vês em que ano comprar passa à frente — se passar.</span></p>
         <label class="f"><span data-i="rbPrice">Preço da casa (€)</span>
           <div class="money"><em>€</em><input id="rbPrice" type="number" inputmode="decimal" value="250000" min="0" step="5000"></div>
         </label>
@@ -992,7 +1145,7 @@
         </div>
         <p class="note hidden" id="stockMsg" style="margin-top:10px"></p>
         <div class="irsActions">
-          <button type="button" class="btn-irs" onclick="goToIrsFromStocks()">📄 <span data-i="stockGoIrs">Levar estes valores para a Declaração IRS 2026 →</span></button>
+          <button type="button" class="btn-irs" onclick="goToIrsFromStocks()"><span data-i="stockGoIrs">Levar estes valores para a Declaração IRS 2026 →</span></button>
           <button type="button" class="btn-irs ghost" onclick="copyStockSummary()">⧉ <span data-i="stockCopy">Copiar tabela campo a campo</span></button>
         </div>
         <p class="note" style="margin-top:12px" data-i="irsAccountant">Aviso: todos os valores são apenas estimativas de uma simulação — isto não é aconselhamento fiscal e não existe qualquer garantia de exatidão nem de aceitação do ficheiro pela AT. Confere e verifica todos os valores antes de submeter a declaração. O ficheiro XML é gerado localmente, neste navegador — nenhum dado é enviado para servidores. Se tiveres qualquer dúvida sobre a tua declaração, os teus rendimentos ou as tuas deduções, consulta sempre um contabilista certificado antes de entregares.</p>
