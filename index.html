@@ -500,6 +500,12 @@ tr.hl td{background:rgba(52,199,89,.10)}
 .effBox .effNote{color:var(--muted);opacity:1}
 .tradeGain.pos{color:var(--up)} .tradeGain.neg{color:var(--down)}
 .rbWinBuy{color:var(--up)} .rbWinRent{color:var(--blue)}
+.rbEst{background:var(--fill);border:1px solid var(--line);border-radius:16px;padding:14px 14px 4px;margin:0 0 14px}
+.rbEst h3{margin:0 0 4px;font-family:var(--font-px);font-size:16px;font-weight:700;letter-spacing:-.01em}
+.rbEst .rbEstHint{margin:0 0 12px;font-size:14px;color:var(--muted);line-height:1.4}
+.rbEst label.f{margin-bottom:10px}
+.rbEst .note{font-size:14px;margin:2px 0 10px}
+.rbEst .rbIdealista{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;width:100%;box-sizing:border-box;margin:0 0 12px}
 tr.refund td{border-top:1px solid var(--line)}
 tr.refund td.r{color:var(--up)}
 .foot{color:var(--muted);text-shadow:none;font-size:14px}
@@ -844,6 +850,30 @@ input.invalid{border-color:var(--down)!important;outline:2px solid var(--down)}
         <label class="f"><span data-i="rbPrice">Preço da casa (€)</span>
           <div class="money"><em>€</em><input id="rbPrice" type="number" inputmode="decimal" value="250000" min="0" step="5000"></div>
         </label>
+        <div class="rbEst" id="rbEst">
+          <h3 data-i="rbEstTitle">Estimar renda pela zona</h3>
+          <p class="rbEstHint" data-i="rbEstHint">Escolhe o concelho (ou a freguesia, em Lisboa e no Porto), a tipologia e a área — preenchemos a renda com a mediana do INE dos novos contratos.</p>
+          <label class="f"><span data-i="rbEstPlace">Concelho / freguesia</span>
+            <input class="plain" id="rbEstPlace" type="text" list="rbEstPlaces" autocomplete="off" placeholder="Ex.: Torres Novas ou Arroios — Lisboa (freguesia)">
+            <datalist id="rbEstPlaces"></datalist>
+          </label>
+          <div class="row2">
+            <label class="f"><span data-i="rbEstTyp">Tipologia</span>
+              <select id="rbEstTyp">
+                <option value="0">T0</option>
+                <option value="1">T1</option>
+                <option value="2" selected>T2</option>
+                <option value="3">T3</option>
+                <option value="4">T4+</option>
+              </select>
+            </label>
+            <label class="f"><span data-i="rbEstArea">Área útil (m²)</span>
+              <input class="plain" id="rbEstArea" type="number" inputmode="decimal" value="85" min="10" max="1000" step="5">
+            </label>
+          </div>
+          <p class="note" id="rbEstNote" aria-live="polite"></p>
+          <a class="btn-irs ghost rbIdealista" id="rbIdealista" href="https://www.idealista.pt/arrendar-casas/" target="_blank" rel="noopener"><span data-i="rbIdealista">Ver anúncios semelhantes no Idealista</span></a>
+        </div>
         <label class="f"><span data-i="rbRent">Renda mensal de uma casa equivalente (€)</span>
           <div class="money"><em>€</em><input id="rbRent" type="number" inputmode="decimal" value="1100" min="0" step="50"></div>
         </label>
@@ -1505,6 +1535,8 @@ Object.assign(I18N.pt, {
   rbTimelineT:"Ano a ano: quem fica com mais património?", rbTimelineHint:"Património líquido no fim de cada ano, se vendesses a casa nesse ano (já com o custo de venda) ou levantasses os investimentos. A linha do teu horizonte está destacada.",
   rbThYear:"Ano", rbThBuy:"Se comprares", rbThRent:"Se arrendares", rbThDiff:"Diferença", rbThWin:"À frente",
   rbDisclaimer:"Como contamos: quem arrenda investe, logo no início, todo o dinheiro da entrada e dos custos de compra, e depois investe (ou levanta) a diferença mensal entre o custo total de ser proprietário (prestação + IMI + condomínio + seguros/manutenção) e a renda. Quem compra fica com o valor da casa menos a dívida restante e menos o custo de a vender no fim. Simplificações: o IMI é calculado sobre o preço de compra como aproximação ao VPT, a TAN do crédito mantém-se fixa, e não contamos IRS sobre mais-valias da casa (há isenção ao reinvestir em habitação própria e permanente), caução/rendas antecipadas do arrendamento, nem obras extraordinárias. Isto é uma simulação para decidires melhor — não é aconselhamento financeiro.",
+  rbEstTitle:"Estimar renda pela zona", rbEstHint:"Escolhe o concelho (ou a freguesia, em Lisboa e no Porto), a tipologia e a área — preenchemos a renda com a mediana do INE dos novos contratos.",
+  rbEstPlace:"Concelho / freguesia", rbEstTyp:"Tipologia", rbEstArea:"Área útil (m²)", rbIdealista:"Ver anúncios semelhantes no Idealista",
   rbPromoChip:"Novo · Grátis", rbPromoBtn:"Comparar arrendar vs comprar →",
   rbPromoTitle:"Arrendar ou comprar casa em Portugal? Faz as contas primeiro", rbPromoText:"Grátis: compara comprar e arrendar com os custos portugueses a sério — IMT (com IMT Jovem), imposto do selo, IMI, crédito habitação e o que a entrada renderia investida — e descobre em que ano comprar passa à frente, se é que passa."
 });
@@ -1523,6 +1555,8 @@ Object.assign(I18N.en, {
   rbTimelineT:"Year by year: who ends up with more?", rbTimelineHint:"Net worth at the end of each year, if you sold the home that year (after selling costs) or cashed out the investments. Your chosen horizon row is highlighted.",
   rbThYear:"Year", rbThBuy:"If you buy", rbThRent:"If you rent", rbThDiff:"Difference", rbThWin:"Ahead",
   rbDisclaimer:"How we count it: the renter invests, right at the start, all of the down-payment and purchase-cost money, and then invests (or withdraws) the monthly difference between the total cost of owning (mortgage payment + IMI + condo + insurance/maintenance) and the rent. The buyer keeps the home's value minus the remaining debt and minus the cost of selling it at the end. Simplifications: IMI is worked out on the purchase price as a proxy for the VPT, the mortgage rate stays fixed, and we do not count capital gains tax on the home (there is an exemption when reinvesting in a main home), the rental deposit/advance rent, or major works. This is a simulation to help you decide — not financial advice.",
+  rbEstTitle:"Estimate rent by area", rbEstHint:"Pick the municipality (or parish, in Lisbon and Porto), typology and floor area — we fill in the rent using INE's median for new leases.",
+  rbEstPlace:"Municipality / parish", rbEstTyp:"Typology", rbEstArea:"Usable area (m²)", rbIdealista:"See similar listings on Idealista",
   rbPromoChip:"New · Free", rbPromoBtn:"Compare rent vs buy →",
   rbPromoTitle:"Rent or buy a home in Portugal? Run the numbers first", rbPromoText:"Free: compare buying and renting with the real Portuguese costs — IMT (including IMT Jovem), stamp duty, IMI, the mortgage and what the down payment would earn invested — and find out in which year buying pulls ahead, if it does."
 });
@@ -1571,6 +1605,7 @@ function setLang(l){ lang=l;
   document.getElementById('t-foot').textContent = l==='en'
     ? "Estimate based on Art. 68 IRS Code tables (2025: State Budget law; 2026: Law 73-A/2025, thresholds +3.51%), specific deduction of 8.54 × IAS (2025: €4,462.15 · 2026: €4,587.09), Social Security at 11% (employee) / 23.75% (employer) / 21.4% (self-employed), minimum existence amount and the solidarity surcharge. Excludes monthly withholding tables, Madeira/Azores, NHR/IFICI and special cases. This is a simulation — not tax advice and no substitute for Portal das Finanças. If you have any questions, always consult a certified accountant."
     : "Estimativa com base nas tabelas do art. 68.º do Código do IRS (2025: Lei do OE2025; 2026: Lei n.º 73-A/2025, limites atualizados +3,51%), dedução específica de 8,54 × IAS (2025: €4.462,15 · 2026: €4.587,09), Segurança Social de 11% (trabalhador) / 23,75% (empregador) / 21,4% (independentes), mínimo de existência e taxa adicional de solidariedade. Não inclui tabelas de retenção na fonte mensais, Madeira/Açores, NHR/IFICI nem situações especiais. Isto é uma simulação — não substitui aconselhamento fiscal nem o Portal das Finanças. Se tiveres qualquer dúvida, consulta sempre um contabilista certificado.";
+  if(typeof rbEstUpdate==='function') rbEstUpdate(false);
   calc();
 }
 function setMode(m){ mode=m;
@@ -1891,6 +1926,115 @@ function renderCompare(){
     : (L ? ('“'+winnerName+'” rende mais '+fmt(Math.abs(diffM))+' líquidos por mês, em média ('+fmt(Math.abs(b.net-a.net))+' por ano).'+(grossDiffY!==0?(' De uma diferença bruta de '+fmt(Math.abs(grossDiffY))+'/ano, ficam '+pct(Math.abs(b.net-a.net)/Math.abs(grossDiffY))+' após IRS e Segurança Social.'):''))
          : ('"'+winnerName+'" pays '+fmt(Math.abs(diffM))+' more net per month on average ('+fmt(Math.abs(b.net-a.net))+' per year).'+(grossDiffY!==0?(' Of a gross difference of '+fmt(Math.abs(grossDiffY))+'/year, you keep '+pct(Math.abs(b.net-a.net)/Math.abs(grossDiffY))+' after IRS and Social Security.') : '')));
 }
+
+/* ---- Rent estimator by area (INE local rent statistics + Idealista deep link) ----
+   Data: INE indicators 0014696 (12-month median €/m², all concelhos + Lisboa/Porto
+   freguesias), 0014704 (by typology, municipalities >100k only), 0014711 (annual
+   quartiles, concelhos). Regenerate with hidden_files/ine-rent-data/regenerate.py.
+   Place row: [name, median|null, q1|null, q3|null, idealistaSlug|null, typologyMedians|null] */
+/*RB_RENT_DATA_START*/
+var RB_RENT_META={"ptPeriod":"12 meses terminados em junho de 2026","enPeriod":"12 months to June 2026","quartileYear":"2025","updated":"2026-09-29"};
+var RB_RENT_PLACES=[["Abrantes",5.91,4.17,7.41,"abrantes",null],["Aguiar da Beira",4.1,2.42,4.55,"aguiar-da-beira",null],["Alandroal",null,null,null,"alandroal",null],["Albergaria-a-Velha",6.78,4.42,7.96,"albergaria-a-velha",null],["Albufeira",12.22,8.04,15.13,"albufeira",null],["Alcanena",5.0,3.76,6.25,"alcanena",null],["Alcobaça",7.0,4.69,9.09,"alcobaca",null],["Alcochete",10.68,7.64,13.12,"alcochete",null],["Alcoutim",null,null,null,"alcoutim",null],["Alcácer do Sal",7.81,4.27,12.62,"alcacer-do-sal",null],["Alenquer",8.79,6.0,10.51,"alenquer",null],["Alfândega da Fé",null,null,null,"alfandega-da-fe",null],["Alijó",3.48,2.32,4.24,"alijo",null],["Aljezur",8.99,4.78,11.2,"aljezur",null],["Aljustrel",6.94,5.1,9.7,"aljustrel",null],["Almada",13.71,9.58,16.24,"almada",[16.67,13.72,12.0,11.77]],["Almeida",2.85,null,null,"almeida",null],["Almeirim",6.99,4.56,8.33,"almeirim",null],["Almodôvar",5.27,3.57,6.61,"almodovar",null],["Alpiarça",5.21,3.1,6.96,"alpiarca",null],["Alter do Chão",null,null,null,"alter-do-chao",null],["Alvaiázere",4.51,3.3,5.33,"alvaiazere",null],["Alvito",null,null,null,"alvito",null],["Amadora",13.3,9.96,15.96,"amadora",[15.78,12.59,11.49,11.28]],["Amarante",4.84,3.13,6.12,"amarante",null],["Amares",6.06,4.13,8.0,"amares",null],["Anadia",5.96,4.29,8.1,"anadia",null],["Angra do Heroísmo",5.95,3.93,7.43,"angra-do-heroismo",null],["Ansião",5.0,3.33,5.81,"ansiao",null],["Arcos de Valdevez",5.29,3.33,6.38,"arcos-de-valdevez",null],["Arganil",4.53,3.54,6.11,"arganil",null],["Armamar",null,null,null,"armamar",null],["Arouca",5.28,3.97,7.1,"arouca",null],["Arraiolos",5.09,2.92,8.13,"arraiolos",null],["Arronches",3.54,2.23,5.83,"arronches",null],["Arruda dos Vinhos",7.87,5.78,9.46,"arruda-dos-vinhos",null],["Aveiro",9.75,6.77,12.69,"aveiro",null],["Avis",null,null,null,"avis",null],["Azambuja",7.92,4.9,9.85,"azambuja",null],["Baião",4.26,2.8,5.18,"baiao",null],["Barcelos",6.59,4.17,8.62,"barcelos",[9.44,6.67,5.71,4.11]],["Barrancos",null,null,null,"barrancos",null],["Barreiro",11.72,8.68,13.76,"barreiro",null],["Batalha",6.48,4.29,8.04,"batalha",null],["Beja",6.8,4.72,7.98,"beja",null],["Belmonte",3.65,2.35,4.62,"belmonte",null],["Benavente",8.05,5.94,9.81,"benavente",null],["Bombarral",6.91,4.83,8.27,"bombarral",null],["Borba",3.03,2.36,4.8,"borba",null],["Boticas",null,null,null,"boticas",null],["Braga",8.68,6.53,10.73,"braga",[11.42,8.47,7.35,6.39]],["Bragança",5.0,2.6,6.67,"braganca",null],["Cabeceiras de Basto",4.43,2.56,5.33,"cabeceiras-de-basto",null],["Cadaval",6.26,3.88,7.48,"cadaval",null],["Caldas da Rainha",8.42,5.73,10.3,"caldas-da-rainha",null],["Calheta (R.A.A.)",null,null,null,null,null],["Calheta (R.A.M.)",6.08,4.02,9.29,null,null],["Caminha",6.67,4.42,8.11,"caminha",null],["Campo Maior",3.27,2.16,4.59,"campo-maior",null],["Cantanhede",6.0,4.05,7.69,"cantanhede",null],["Carrazeda de Ansiães",null,null,null,"carrazeda-de-ansiaes",null],["Carregal do Sal",4.62,3.3,6.08,"carregal-do-sal",null],["Cartaxo",6.45,4.61,7.58,"cartaxo",null],["Cascais",16.83,11.78,20.88,"cascais",[19.17,16.42,16.18,14.33]],["Castanheira de Pêra",5.0,4.0,5.71,"castanheira-de-pera",null],["Castelo Branco",5.32,3.66,6.91,"castelo-branco",null],["Castelo de Paiva",4.2,2.52,6.25,"castelo-de-paiva",null],["Castelo de Vide",null,null,null,"castelo-de-vide",null],["Castro Daire",4.78,3.08,6.03,"castro-daire",null],["Castro Marim",9.18,5.78,12.01,"castro-marim",null],["Castro Verde",5.63,4.05,6.94,"castro-verde",null],["Celorico da Beira",3.1,2.47,4.17,"celorico-da-beira",null],["Celorico de Basto",3.75,2.63,5.02,"celorico-de-basto",null],["Chamusca",4.03,2.63,5.63,"chamusca",null],["Chaves",5.41,4.07,6.65,"chaves",null],["Cinfães",4.24,3.16,5.49,"cinfaes",null],["Coimbra",9.44,6.62,11.67,"coimbra",[11.82,9.34,7.54,5.17]],["Condeixa-a-Nova",6.54,4.21,7.05,"condeixa-a-nova",null],["Constância",5.74,null,null,"constancia",null],["Coruche",6.67,4.2,8.25,"coruche",null],["Corvo",null,null,null,"corvo",null],["Covilhã",6.23,4.15,8.1,"covilha",null],["Crato",null,null,null,"crato",null],["Cuba",3.84,2.25,4.51,"cuba",null],["Câmara de Lobos",7.96,4.64,10.57,"camara-de-lobos",null],["Elvas",4.93,3.36,6.67,"elvas",null],["Entroncamento",7.28,5.52,8.32,"entroncamento",null],["Espinho",10.03,7.39,13.01,"espinho",null],["Esposende",7.78,5.37,9.47,"esposende",null],["Estarreja",6.11,4.38,8.38,"estarreja",null],["Estremoz",4.78,2.87,6.25,"estremoz",null],["Fafe",4.84,3.53,6.18,"fafe",null],["Faro",10.29,6.92,13.16,"faro",null],["Felgueiras",4.37,2.83,5.78,"felgueiras",null],["Ferreira do Alentejo",5.0,3.29,7.14,"ferreira-do-alentejo",null],["Ferreira do Zêzere",5.22,3.61,6.34,"ferreira-do-zezere",null],["Figueira da Foz",8.2,5.88,9.89,"figueira-da-foz",null],["Figueira de Castelo Rodrigo",null,null,null,"figueira-de-castelo-rodrigo",null],["Figueiró dos Vinhos",4.51,3.2,6.25,"figueiro-dos-vinhos",null],["Fornos de Algodres",null,null,null,"fornos-de-algodres",null],["Freixo de Espada à Cinta",null,null,null,"freixo-de-espada-a-cinta",null],["Fronteira",null,null,null,"fronteira",null],["Funchal",14.03,9.26,17.14,"funchal",[16.29,13.73,11.69,7.69]],["Fundão",4.86,3.35,5.99,"fundao",null],["Gavião",null,null,null,"gaviao",null],["Golegã",5.02,4.09,6.08,"golega",null],["Gondomar",9.03,6.29,10.8,"gondomar",[10.91,8.97,8.03,5.83]],["Gouveia",3.68,2.55,4.57,"gouveia",null],["Grândola",11.13,5.74,13.99,"grandola",null],["Guarda",5.26,3.8,6.61,"guarda",null],["Guimarães",6.92,4.3,9.15,"guimaraes",[10.71,6.52,5.6,4.09]],["Góis",null,null,null,"gois",null],["Horta",4.41,3.34,5.94,"horta",null],["Idanha-a-Nova",3.21,2.28,4.35,"idanha-a-nova",null],["Lagoa",9.93,6.32,13.49,null,null],["Lagoa (R.A.A.)",6.88,3.97,9.47,null,null],["Lagos",12.77,8.16,16.27,"lagos",null],["Lajes das Flores",null,null,null,"lajes-das-flores",null],["Lajes do Pico",null,null,null,"lajes-do-pico",null],["Lamego",4.88,3.27,6.25,"lamego",null],["Leiria",7.97,5.68,10.0,"leiria",[10.74,7.86,6.73,4.72]],["Lisboa",17.43,13.11,21.29,"lisboa",[20.9,17.14,16.0,14.15]],["Loulé",12.33,8.19,16.42,"loule",null],["Loures",12.15,8.4,14.76,"loures",[14.17,11.9,11.56,8.67]],["Lourinhã",7.39,4.86,9.52,"lourinha",null],["Lousada",4.86,3.39,6.3,"lousada",null],["Lousã",5.48,4.19,6.52,"lousa",null],["Macedo de Cavaleiros",3.75,2.5,4.61,"macedo-de-cavaleiros",null],["Machico",7.08,5.0,10.19,"machico",null],["Madalena",4.99,3.43,6.84,"madalena",null],["Mafra",10.97,7.62,14.06,"mafra",null],["Maia",9.85,7.32,11.69,"maia",[11.91,9.48,8.82,4.56]],["Mangualde",4.92,3.21,5.93,"mangualde",null],["Manteigas",3.92,2.17,4.93,"manteigas",null],["Marco de Canaveses",4.88,3.1,6.25,"marco-de-canaveses",null],["Marinha Grande",6.44,4.38,7.97,"marinha-grande",null],["Marvão",2.92,1.97,4.49,"marvao",null],["Matosinhos",12.48,8.94,15.92,"matosinhos",[15.13,11.5,10.63,7.08]],["Mação",3.56,null,null,"macao",null],["Mealhada",5.35,3.68,6.43,"mealhada",null],["Melgaço",4.21,3.07,5.13,"melgaco",null],["Mesão Frio",null,null,null,"mesao-frio",null],["Mira",6.3,3.67,8.33,"mira",null],["Miranda do Corvo",6.4,4.93,7.49,"miranda-do-corvo",null],["Miranda do Douro",3.5,2.39,4.45,"miranda-do-douro",null],["Mirandela",4.16,2.3,5.0,"mirandela",null],["Mogadouro",2.92,2.44,3.59,"mogadouro",null],["Moimenta da Beira",3.61,2.97,4.65,"moimenta-da-beira",null],["Moita",10.46,7.5,12.58,"moita",null],["Monchique",7.41,5.36,9.74,"monchique",null],["Mondim de Basto",3.85,3.1,5.17,"mondim-de-basto",null],["Monforte",null,null,null,"monforte",null],["Montalegre",null,null,null,"montalegre",null],["Montemor-o-Novo",5.65,4.1,7.61,"montemor-o-novo",null],["Montemor-o-Velho",6.45,4.43,7.79,"montemor-o-velho",null],["Montijo",10.19,7.17,12.06,"montijo",null],["Monção",6.67,4.48,9.25,"moncao",null],["Mora",4.17,2.82,6.5,"mora",null],["Mortágua",4.48,3.07,5.63,"mortagua",null],["Moura",4.82,2.96,6.22,"moura",null],["Mourão",null,null,null,"mourao",null],["Murtosa",6.24,4.45,8.31,"murtosa",null],["Murça",null,null,null,"murca",null],["Mértola",null,null,null,"mertola",null],["Mêda",2.65,1.85,3.43,"meda",null],["Nazaré",9.05,5.57,11.36,"nazare",null],["Nelas",4.91,3.52,5.84,"nelas",null],["Nisa",null,null,null,"nisa",null],["Nordeste",null,null,null,"nordeste",null],["Odemira",6.84,4.0,9.72,"odemira",null],["Odivelas",12.9,9.18,15.27,"odivelas",[13.9,13.01,12.34,10.35]],["Oeiras",15.75,11.9,18.73,"oeiras",[18.31,15.0,13.91,13.71]],["Oleiros",null,null,null,"oleiros",null],["Olhão",8.75,6.01,11.74,"olhao",null],["Oliveira de Azeméis",5.81,4.06,7.41,"oliveira-de-azemeis",null],["Oliveira de Frades",4.77,2.99,6.92,"oliveira-de-frades",null],["Oliveira do Bairro",6.13,4.39,7.6,"oliveira-do-bairro",null],["Oliveira do Hospital",4.56,3.07,5.61,"oliveira-do-hospital",null],["Ourique",null,null,null,"ourique",null],["Ourém",6.9,4.9,9.0,"ourem",null],["Ovar",7.5,5.0,9.0,"ovar",null],["Palmela",9.94,7.13,12.26,"palmela",null],["Pampilhosa da Serra",null,null,null,"pampilhosa-da-serra",null],["Paredes",5.84,4.13,7.69,"paredes",null],["Paredes de Coura",4.55,3.14,5.95,"paredes-de-coura",null],["Paços de Ferreira",5.54,3.64,7.37,"pacos-de-ferreira",null],["Pedrógão Grande",5.16,3.13,6.16,"pedrogao-grande",null],["Penacova",4.48,3.2,5.83,"penacova",null],["Penafiel",5.74,3.83,7.5,"penafiel",null],["Penalva do Castelo",4.15,3.01,5.83,"penalva-do-castelo",null],["Penamacor",null,null,null,"penamacor",null],["Penedono",null,null,null,"penedono",null],["Penela",5.44,3.89,7.83,"penela",null],["Peniche",7.96,5.29,9.79,"peniche",null],["Peso da Régua",4.76,3.59,6.0,"peso-da-regua",null],["Pinhel",2.94,2.3,3.83,"pinhel",null],["Pombal",5.75,4.02,7.29,"pombal",null],["Ponta Delgada",8.0,4.69,9.84,"ponta-delgada",null],["Ponta do Sol",null,null,null,"ponta-do-sol",null],["Ponte da Barca",4.43,3.35,5.92,"ponte-da-barca",null],["Ponte de Lima",6.14,4.18,7.84,"ponte-de-lima",null],["Ponte de Sor",5.22,3.8,6.98,"ponte-de-sor",null],["Portalegre",4.96,3.0,6.37,"portalegre",null],["Portel",null,null,null,"portel",null],["Portimão",11.7,8.2,14.72,"portimao",null],["Porto",14.48,10.61,18.18,"porto",[16.7,12.82,11.02,9.48]],["Porto Moniz",null,null,null,"porto-moniz",null],["Porto Santo",8.73,null,null,"porto-santo",null],["Porto de Mós",5.63,3.5,6.86,"porto-de-mos",null],["Povoação",null,null,null,"povoacao",null],["Proença-a-Nova",4.06,2.3,5.43,"proenca-a-nova",null],["Póvoa de Lanhoso",5.0,3.33,6.42,"povoa-de-lanhoso",null],["Póvoa de Varzim",9.09,6.74,10.87,"povoa-de-varzim",null],["Redondo",4.28,2.5,5.22,"redondo",null],["Reguengos de Monsaraz",5.21,3.67,6.36,"reguengos-de-monsaraz",null],["Resende",null,1.9,4.48,"resende",null],["Ribeira Brava",null,3.5,10.3,"ribeira-brava",null],["Ribeira Grande",5.69,3.95,7.47,"ribeira-grande",null],["Ribeira de Pena",null,null,null,"ribeira-de-pena",null],["Rio Maior",5.9,4.04,7.45,"rio-maior",null],["Sabrosa",null,null,null,"sabrosa",null],["Sabugal",3.29,2.2,4.36,"sabugal",null],["Salvaterra de Magos",5.98,4.49,8.64,"salvaterra-de-magos",null],["Santa Comba Dão",4.93,3.46,6.41,"santa-comba-dao",null],["Santa Cruz",11.46,7.69,13.5,"santa-cruz",null],["Santa Cruz da Graciosa",null,null,null,"santa-cruz-da-graciosa",null],["Santa Cruz das Flores",null,null,null,"santa-cruz-das-flores",null],["Santa Maria da Feira",6.75,4.76,8.26,"santa-maria-da-feira",[8.1,7.28,6.09,4.98]],["Santa Marta de Penaguião",null,null,null,"santa-marta-de-penaguiao",null],["Santana",null,null,null,"santana",null],["Santarém",7.71,4.81,9.46,"santarem",null],["Santiago do Cacém",9.89,6.37,13.1,"santiago-do-cacem",null],["Santo Tirso",5.88,4.0,8.73,"santo-tirso",null],["Sardoal",null,null,null,"sardoal",null],["Seia",4.13,2.66,5.33,"seia",null],["Seixal",11.44,8.16,13.52,"seixal",[14.37,11.31,10.23,8.46]],["Sernancelhe",null,null,null,"sernancelhe",null],["Serpa",4.35,3.21,6.19,"serpa",null],["Sertã",4.5,3.04,5.99,"serta",null],["Sesimbra",10.19,6.63,12.32,"sesimbra",null],["Setúbal",11.2,8.19,13.3,"setubal",[13.8,11.18,10.67,8.47]],["Sever do Vouga",4.61,3.65,6.52,"sever-do-vouga",null],["Silves",10.19,6.55,12.73,"silves",null],["Sines",15.07,8.23,16.94,"sines",null],["Sintra",11.41,8.29,13.85,"sintra",[12.82,11.4,10.11,9.01]],["Sobral de Monte Agraço",7.1,5.22,9.14,"sobral-de-monte-agraco",null],["Soure",5.9,3.9,7.36,"soure",null],["Sousel",3.81,2.22,5.43,"sousel",null],["Sátão",3.76,2.92,4.14,"satao",null],["São Brás de Alportel",6.93,5.45,9.69,"sao-bras-de-alportel",null],["São João da Madeira",7.3,5.3,8.23,"sao-joao-da-madeira",null],["São João da Pesqueira",4.31,2.25,5.49,"sao-joao-da-pesqueira",null],["São Pedro do Sul",6.18,4.17,7.39,"sao-pedro-do-sul",null],["São Roque do Pico",null,null,null,"sao-roque-do-pico",null],["São Vicente",null,null,null,"sao-vicente",null],["Tabuaço",null,null,null,"tabuaco",null],["Tarouca",3.25,2.6,4.0,"tarouca",null],["Tavira",11.46,8.07,13.72,"tavira",null],["Terras de Bouro",null,null,null,"terras-de-bouro",null],["Tomar",7.22,4.86,8.66,"tomar",null],["Tondela",5.84,4.09,7.14,"tondela",null],["Torre de Moncorvo",3.13,2.75,5.0,"torre-de-moncorvo",null],["Torres Novas",6.66,4.67,8.33,"torres-novas",null],["Torres Vedras",8.89,5.79,10.86,"torres-vedras",null],["Trancoso",3.67,2.06,4.13,"trancoso",null],["Trofa",7.59,4.71,9.39,"trofa",null],["Tábua",4.56,3.67,5.95,"tabua",null],["Vagos",6.34,3.91,8.48,"vagos",null],["Vale de Cambra",5.84,4.32,7.34,"vale-de-cambra",null],["Valença",5.65,3.77,7.45,"valenca",null],["Valongo",8.59,6.11,10.11,"valongo",null],["Valpaços",3.81,2.8,4.52,"valpacos",null],["Velas",6.13,3.91,7.44,"velas",null],["Vendas Novas",7.07,4.38,8.53,"vendas-novas",null],["Viana do Alentejo",3.76,2.77,4.93,"viana-do-alentejo",null],["Viana do Castelo",7.8,5.83,9.45,"viana-do-castelo",null],["Vidigueira",4.0,null,null,"vidigueira",null],["Vieira do Minho",5.7,3.6,7.07,"vieira-do-minho",null],["Vila Flor",2.72,1.75,3.74,"vila-flor",null],["Vila Franca de Xira",11.03,8.0,13.01,"vila-franca-de-xira",[12.5,11.38,9.61,7.85]],["Vila Franca do Campo",null,null,null,"vila-franca-do-campo",null],["Vila Nova da Barquinha",5.57,4.37,7.02,"vila-nova-da-barquinha",null],["Vila Nova de Cerveira",4.98,3.08,6.0,"vila-nova-de-cerveira",null],["Vila Nova de Famalicão",6.9,4.58,8.63,"vila-nova-de-famalicao",[9.68,7.22,6.41,5.0]],["Vila Nova de Foz Côa",3.01,1.52,4.17,"vila-nova-de-foz-coa",null],["Vila Nova de Gaia",10.85,7.84,13.64,"vila-nova-de-gaia",[12.65,10.06,9.62,7.5]],["Vila Nova de Paiva",4.21,2.56,5.0,"vila-nova-de-paiva",null],["Vila Nova de Poiares",4.9,3.33,5.83,"vila-nova-de-poiares",null],["Vila Pouca de Aguiar",4.0,2.86,5.68,"vila-pouca-de-aguiar",null],["Vila Real",6.29,3.9,8.03,"vila-real",null],["Vila Real de Santo António",9.92,6.52,11.97,"vila-real-de-santo-antonio",null],["Vila Velha de Ródão",3.98,2.35,5.45,"vila-velha-de-rodao",null],["Vila Verde",6.01,4.12,7.31,"vila-verde",null],["Vila Viçosa",4.44,1.76,4.85,"vila-vicosa",null],["Vila da Praia da Vitória",6.52,4.24,8.6,"vila-da-praia-da-vitoria",null],["Vila de Rei",4.39,null,null,"vila-de-rei",null],["Vila do Bispo",9.36,6.68,11.46,"vila-do-bispo",null],["Vila do Conde",8.67,5.47,10.47,"vila-do-conde",null],["Vila do Porto",null,null,null,"vila-do-porto",null],["Vimioso",null,null,null,"vimioso",null],["Vinhais",null,null,null,"vinhais",null],["Viseu",6.83,4.86,8.68,"viseu",null],["Vizela",5.51,3.48,7.45,"vizela",null],["Vouzela",6.18,4.07,7.69,"vouzela",null],["Águeda",6.26,4.16,7.69,"agueda",null],["Évora",8.72,5.4,10.91,"evora",null],["Ílhavo",8.4,5.49,10.77,"ilhavo",null],["Óbidos",8.67,4.99,11.36,"obidos",null],["Ajuda — Lisboa (freguesia)",18.47,null,null,"lisboa/ajuda",null],["Alcântara — Lisboa (freguesia)",17.26,null,null,"lisboa/alcantara",null],["Alvalade — Lisboa (freguesia)",16.24,null,null,"lisboa/alvalade",null],["Areeiro — Lisboa (freguesia)",15.57,null,null,"lisboa/areeiro",null],["Arroios — Lisboa (freguesia)",16.67,null,null,"lisboa/arroios",null],["Avenidas Novas — Lisboa (freguesia)",18.26,null,null,"lisboa/avenidas-novas",null],["Beato — Lisboa (freguesia)",15.99,null,null,"lisboa/beato",null],["Belém — Lisboa (freguesia)",17.42,null,null,"lisboa/belem",null],["Benfica — Lisboa (freguesia)",16.28,null,null,"lisboa/benfica",null],["Campo de Ourique — Lisboa (freguesia)",19.23,null,null,"lisboa/campo-de-ourique",null],["Campolide — Lisboa (freguesia)",18.48,null,null,"lisboa/campolide",null],["Carnide — Lisboa (freguesia)",16.86,null,null,"lisboa/carnide",null],["Estrela — Lisboa (freguesia)",20.0,null,null,"lisboa/estrela",null],["Lumiar — Lisboa (freguesia)",15.04,null,null,"lisboa/lumiar",null],["Marvila — Lisboa (freguesia)",18.33,null,null,"lisboa/marvila",null],["Misericórdia — Lisboa (freguesia)",19.95,null,null,"lisboa/misericordia",null],["Olivais — Lisboa (freguesia)",16.58,null,null,"lisboa/olivais",null],["Parque das Nações — Lisboa (freguesia)",18.88,null,null,"lisboa/parque-das-nacoes",null],["Penha de França — Lisboa (freguesia)",16.77,null,null,"lisboa/penha-de-franca",null],["Santa Clara — Lisboa (freguesia)",13.39,null,null,"lisboa/santa-clara",null],["Santa Maria Maior — Lisboa (freguesia)",19.92,null,null,"lisboa/santa-maria-maior",null],["Santo António — Lisboa (freguesia)",21.55,null,null,"lisboa/santo-antonio",null],["São Domingos de Benfica — Lisboa (freguesia)",16.36,null,null,"lisboa/sao-domingos-de-benfica",null],["São Vicente — Lisboa (freguesia)",18.44,null,null,"lisboa/sao-vicente",null],["Bonfim — Porto (freguesia)",14.89,null,null,"porto/bonfim",null],["Campanhã — Porto (freguesia)",13.3,null,null,"porto/campanha",null],["Paranhos — Porto (freguesia)",14.33,null,null,"porto/paranhos",null],["Ramalde — Porto (freguesia)",13.28,null,null,"porto/ramalde",null],["União das freguesias de Aldoar, Foz do Douro e Nevogilde — Porto (freguesia)",14.84,null,null,"porto",null],["União das freguesias de Cedofeita, Santo Ildefonso, Sé, Miragaia, São Nicolau e Vitória — Porto (freguesia)",15.2,null,null,"porto",null],["União das freguesias de Lordelo do Ouro e Massarelos — Porto (freguesia)",14.15,null,null,"porto",null]];
+/*RB_RENT_DATA_END*/
+function rbEstNorm(s){
+  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+}
+var RB_EST_INDEX={};
+RB_RENT_PLACES.forEach(function(pl){
+  RB_EST_INDEX[rbEstNorm(pl[0])]=pl;
+  var m=pl[0].match(/^(.*) — (.*) \(freguesia\)$/);
+  if(m){ /* also accept "Arroios", "Arroios Lisboa", "Arroios, Lisboa" */
+    if(!RB_EST_INDEX[rbEstNorm(m[1])]) RB_EST_INDEX[rbEstNorm(m[1])]=pl;
+    RB_EST_INDEX[rbEstNorm(m[1]+' '+m[2])]=pl;
+  }
+});
+function rbEstFind(){
+  var el=document.getElementById('rbEstPlace'); if(!el) return null;
+  return RB_EST_INDEX[rbEstNorm(el.value)]||null;
+}
+function rbEstIdealistaUrl(pl, typ, area){
+  var filters='com-t'+typ;
+  if(area>0) filters+=',tamanho-min_'+Math.max(10,Math.floor(area*0.8))+',tamanho-max_'+Math.ceil(area*1.2);
+  var base='https://www.idealista.pt/arrendar-casas/';
+  return (pl && pl[4]) ? base+pl[4]+'/'+filters+'/' : base+filters+'/';
+}
+function rbEstRate(pl, typ){
+  /* Typology median only where INE publishes it (24 municipalities >100k);
+     elsewhere the overall median — no invented adjustment factors. */
+  if(pl[5]){
+    var idx= typ<=1?0:(typ===2?1:(typ===3?2:3));
+    if(pl[5][idx]!=null) return {rate:pl[5][idx], byTyp:true};
+  }
+  return {rate:pl[1], byTyp:false};
+}
+function rbEstUpdate(apply){
+  var placeEl=document.getElementById('rbEstPlace'), note=document.getElementById('rbEstNote');
+  var link=document.getElementById('rbIdealista');
+  if(!placeEl||!note) return;
+  var L=lang==='pt';
+  placeEl.placeholder= L?'Ex.: Torres Novas ou Arroios — Lisboa (freguesia)':'E.g. Torres Novas or Arroios — Lisboa (freguesia)';
+  var typ=parseInt(document.getElementById('rbEstTyp').value,10)||0;
+  var area=num('rbEstArea');
+  var pl=rbEstFind();
+  if(link) link.href=rbEstIdealistaUrl(pl, typ, area);
+  if(!pl){
+    note.textContent= placeEl.value.trim()
+      ? (L?'Não encontrámos esse concelho/freguesia na lista — escolhe uma das sugestões. A renda não foi alterada.'
+          :'We could not find that municipality/parish in the list — pick one of the suggestions. The rent was not changed.')
+      : (L?'Fonte: INE, Estatísticas de Rendas da Habitação ao nível local ('+RB_RENT_META.ptPeriod+'). Freguesias só em Lisboa e no Porto; nos outros casos usamos o concelho.'
+          :'Source: INE local rent statistics ('+RB_RENT_META.enPeriod+'). Parishes only in Lisbon and Porto; elsewhere we use the municipality.');
+    return;
+  }
+  if(area<=0){
+    note.textContent= L?'Indica a área útil em m² para estimarmos a renda.':'Enter the usable area in m² so we can estimate the rent.';
+    return;
+  }
+  var r=rbEstRate(pl, typ);
+  if(r.rate==null){
+    note.textContent= L?('O INE não publica uma mediana de renda para '+pl[0]+' neste período (poucos contratos novos). A renda não foi alterada — usa os anúncios do Idealista como referência.')
+                       :('INE does not publish a median rent for '+pl[0]+' in this period (too few new leases). The rent was not changed — use the Idealista listings as a reference.');
+    return;
+  }
+  var est=Math.round(r.rate*area/10)*10;
+  if(apply){
+    document.getElementById('rbRent').value=est;
+    calc();
+  }
+  var rateStr=r.rate.toFixed(2).replace('.', L?',':'.');
+  var typLabel= typ===4?'T4+':('T'+typ);
+  var basis;
+  if(r.byTyp){
+    var grp= typ<=1?(L?'T0 ou T1 (grupo publicado pelo INE)':'T0 or T1 (group published by INE)'):typLabel;
+    basis= L?('mediana INE para '+grp+' em '+pl[0]):('INE median for '+grp+' in '+pl[0]);
+  } else {
+    basis= L?('mediana INE em '+pl[0]+', todas as tipologias (o INE só publica por tipologia nos 24 municípios com mais de 100 mil habitantes)')
+            :('INE median in '+pl[0]+', all typologies (INE only publishes by typology for the 24 municipalities over 100,000 inhabitants)');
+  }
+  var msg= pl[0]+': '+rateStr+' €/m² × '+area+' m² ≈ '+fmt(est)+(L?'/mês':'/month')+' — '+basis
+    +', '+(L?RB_RENT_META.ptPeriod:RB_RENT_META.enPeriod)+'.';
+  if(!r.byTyp && pl[2]!=null && pl[3]!=null){
+    var lo=Math.round(pl[2]*area/10)*10, hi=Math.round(pl[3]*area/10)*10;
+    msg+=' '+(L?('Intervalo indicativo entre quartis ('+RB_RENT_META.quartileYear+'): '+fmt(lo)+'–'+fmt(hi)+'.')
+               :('Indicative interquartile range ('+RB_RENT_META.quartileYear+'): '+fmt(lo)+'–'+fmt(hi)+'.'));
+  }
+  msg+=' '+(L?'Podes ajustar a renda manualmente no campo abaixo.':'You can adjust the rent manually in the field below.');
+  note.textContent=msg;
+}
+(function rbEstInit(){
+  var dl=document.getElementById('rbEstPlaces');
+  if(dl){
+    var h='';
+    RB_RENT_PLACES.forEach(function(pl){ h+='<option value="'+pl[0].replace(/"/g,'&quot;')+'"></option>'; });
+    dl.innerHTML=h;
+  }
+  ['rbEstPlace','rbEstTyp','rbEstArea'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.addEventListener('input', function(){ rbEstUpdate(true); });
+    el.addEventListener('change', function(){ rbEstUpdate(true); });
+  });
+  rbEstUpdate(false);
+})();
 
 /* ---- Rent vs Buy (Portugal) ---- */
 function calcIMT(price, young){
